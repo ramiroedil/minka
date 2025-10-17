@@ -11,6 +11,7 @@ import { Actividad } from 'src/activity/entities/activity.entity';
 import { Documento } from 'src/storage/entities/document.entity';
 import { Notificacion } from 'src/notifications/entities/notifications.entity';
 import { UserRol } from 'src/usuario_rol/entities/usuario_rol.entity';
+import { ParticipanteActividad } from 'src/participante-actividad/entities/participante-actividad.entity';
 
 @Entity('usuario')
 export class Usuario {
@@ -26,7 +27,7 @@ export class Usuario {
   @Column({ length: 100 })
   materno: string;
 
-  @Column({ length: 100 })
+  @Column({ length: 100, unique: true })
   email: string;
 
   @Column({ length: 255 })
@@ -35,8 +36,17 @@ export class Usuario {
   @Column({ length: 20, nullable: true })
   telefono: string;
 
-  @Column({ default: true })
+  @Column({ length: 100, nullable: true })
+  cargo: string;
+
+  @Column({ type: 'boolean', default: true })
   activo: boolean;
+
+  @CreateDateColumn()
+  fecha_creacion: Date;
+
+  @Column({ type: 'datetime', nullable: true })
+  ultimo_acceso: Date;
 
   @CreateDateColumn()
   created_at: Date;
@@ -47,8 +57,14 @@ export class Usuario {
   @DeleteDateColumn()
   deleted_at: Date;
 
-  @OneToMany(() => Actividad, (actividad) => actividad.usuario)
-  actividades: Actividad[];
+  @OneToMany(() => Actividad, (actividad) => actividad.creador)
+  actividades_creadas: Actividad[];
+
+  @OneToMany(
+    () => ParticipanteActividad,
+    (participante) => participante.usuario,
+  )
+  participaciones: ParticipanteActividad[];
 
   @OneToMany(() => Documento, (documento) => documento.usuario)
   documentos: Documento[];
@@ -57,5 +73,6 @@ export class Usuario {
   notificaciones: Notificacion[];
 
   @OneToMany(() => UserRol, (usuarioRol) => usuarioRol.usuario)
-  usuarioRols: UserRol[];
+  usuarioRoles: UserRol[];
 }
+

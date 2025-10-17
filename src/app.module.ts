@@ -21,6 +21,13 @@ import { ConfigModule } from '@nestjs/config';
 import configuration from './config/configuration';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
+// NUEVAS IMPORTACIONES
+import { ParticipanteActividad } from './participante-actividad/entities/participante-actividad.entity';
+import { DocumentoQr } from './storage/entities/documento-qr.entity';
+import { PermisoDocumento } from './storage/entities/permiso-documento.entity';
+import { ActividadRolPermitido } from './rol/entities/actividad-rol-permitido.entity';
+import { DocumentoRolPermitido } from './rol/entities/documento-rol-permitido.entity';
+import { ParticipanteActividadModule } from './participante-actividad/participante-actividad.module';
 
 @Module({
   imports: [
@@ -58,6 +65,12 @@ import { join } from 'path';
       Actividad,
       Documento,
       Notificacion,
+      // NUEVAS ENTIDADES
+      ParticipanteActividad,
+      DocumentoQr,
+      PermisoDocumento,
+      ActividadRolPermitido,
+      DocumentoRolPermitido,
     ]),
     UsuarioModule,
     RolModule,
@@ -66,8 +79,10 @@ import { join } from 'path';
     ActivityModule,
     StorageModule,
     NotificationsModule,
+    ParticipanteActividadModule, // NUEVO MÓDULO
   ],
   controllers: [AppController],
   providers: [MinkaSeeder, UsuarioService],
 })
 export class AppModule {}
+
